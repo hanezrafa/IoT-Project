@@ -4,7 +4,7 @@ const API_GET = "../api/get_temperature.php";
 const API_PUT = "../api/put_temperature.php";
 
 let isUpdating = false;
-let currentId = null; // <--- TAMBAHKAN INI (Untuk menyimpan ID terbaru)
+let currentId = null; // <--- (Untuk menyimpan ID terbaru)
 
 // Auto load data every 2 seconds
 setInterval(loadData, 2000); 
@@ -41,7 +41,7 @@ function updateTarget() {
         return;
     }
     
-    // Cek apakah kita sudah punya ID (data sudah ter-load minimal sekali)
+    // Cek apakah kita sudah punya ID (data sudah akan di load minimal sekali)
     if (currentId === null) {
         alert("Data belum dimuat, tunggu sebentar...");
         return;
@@ -54,7 +54,7 @@ function updateTarget() {
         method: "PUT",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
-            id: currentId,     // <--- UBAH INI (Pakai ID dinamis, bukan angka 1)
+            id: currentId,     
             target_temp: newTarget
         })
     })
